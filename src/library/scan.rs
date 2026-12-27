@@ -711,6 +711,7 @@ mod tests {
         let _ = fs::remove_dir_all(&dir);
     }
 
+    #[cfg(unix)]
     #[test]
     fn symlink_is_skipped_without_loop() {
         let dir = tmpdir("raaga_symlink");
@@ -718,8 +719,31 @@ mod tests {
         fs::write(&target, b"x").unwrap();
         let link = dir.join("link.mp3");
         std::os::unix::fs::symlink(&target, &link).unwrap();
+        assert_symlink_skipped(&dir);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn symlink_is_skipped_without_loop() {
+        let dir = tmpdir("raaga_symlink");
+        let target = dir.join("target.mp3");
+        fs::write(&target, b"x").unwrap();
+        let link = dir.join("link.mp3");
+        match std::os::windows::fs::symlink_file(&target, &link) {
+            Ok(()) => assert_symlink_skipped(&dir),
+            Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
+                eprintln!(
+                    "symlink creation skipped on Windows due to missing symlink privileges: {e}"
+                );
+                return;
+            }
+            Err(e) => panic!("failed to create symlink: {e}"),
+        }
+    }
+
+    fn assert_symlink_skipped(dir: &Path) {
         let src = LibrarySource {
-            path: dir.clone(),
+            path: dir.to_path_buf(),
             recursive: true,
         };
         let scanner = Scanner::new();
@@ -736,7 +760,7 @@ mod tests {
             found, 0,
             "invalid audio + symlink skipped yields no found tracks"
         );
-        let _ = fs::remove_dir_all(&dir);
+        let _ = fs::remove_dir_all(dir);
     }
 
     #[test]

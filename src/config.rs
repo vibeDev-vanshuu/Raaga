@@ -14,16 +14,16 @@ impl Config {
         #[cfg(target_os = "windows")]
         {
             let base = std::env::var("APPDATA").unwrap_or_else(|_| ".".to_string());
-            return PathBuf::from(base).join("raaga").join("config.toml");
+            PathBuf::from(base).join("raaga").join("config.toml")
         }
         #[cfg(target_os = "macos")]
         {
             let home = std::env::var("HOME").unwrap_or_else(|_| ".".to_string());
-            return PathBuf::from(home)
+            PathBuf::from(home)
                 .join("Library")
                 .join("Application Support")
                 .join("raaga")
-                .join("config.toml");
+                .join("config.toml")
         }
         #[cfg(not(any(target_os = "windows", target_os = "macos")))]
         {

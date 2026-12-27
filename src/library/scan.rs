@@ -735,7 +735,6 @@ mod tests {
                 eprintln!(
                     "symlink creation skipped on Windows due to missing symlink privileges: {e}"
                 );
-                return;
             }
             Err(e) => panic!("failed to create symlink: {e}"),
         }

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=RAAGA
+Exec=raaga
+Type=Application
+Categories=Audio;Music;
+Terminal=true

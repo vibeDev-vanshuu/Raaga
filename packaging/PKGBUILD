@@ -1,0 +1,22 @@
+pkgname=raaga
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Terminal-first music player"
+arch=('x86_64' 'aarch64')
+url="https://github.com/raaga/raaga"
+license=('MIT')
+depends=('alsa-lib')
+makedepends=('cargo' 'rust')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "$pkgname-$pkgver"
+  cargo build --release --locked
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 target/release/raaga "$pkgdir/usr/bin/raaga"
+  install -Dm644 packaging/raaga.desktop "$pkgdir/usr/share/applications/raaga.desktop"
+}

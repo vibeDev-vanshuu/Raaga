@@ -1,0 +1,17 @@
+[package]
+name = "raaga"
+description = "Terminal-first music player"
+license = "MIT"
+repository = "https://github.com/raaga/raaga"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ratatui = "0.30.2"
+rodio = "=0.23.0"
+lofty = { version = "0.26.0", default-features = false }
+ratatui-image = { version = "12.0.0", default-features = false, features = ["crossterm"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+rustfft = "6.2"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
